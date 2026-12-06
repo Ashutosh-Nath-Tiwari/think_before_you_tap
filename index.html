@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Think Before You Tap — free, practical digital safety education for everyday smartphone users.">
+  <meta name="theme-color" content="#101d32">
+  <title>Think Before You Tap | Pause. Verify. Protect.</title>
+  <style>
+    :root {
+      --navy: #101d32;
+      --navy-2: #172943;
+      --teal: #48c6a7;
+      --ink: #172334;
+      --muted: #627084;
+      --paper: #f5f8fa;
+      --white: #fff;
+      --line: #dce4eb;
+      --warning: #fff4dc;
+      --warning-ink: #805400;
+      --success: #e8f7f1;
+      --success-ink: #126b50;
+      --radius: 18px;
+      --shadow: 0 12px 34px rgba(16,29,50,.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1080px, calc(100% - 36px)); margin: auto; }
+    header { background: var(--navy); color: white; }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 18px; padding: 18px 0;
+    }
+    .brand { display: flex; gap: 11px; align-items: center; font-weight: 800; letter-spacing: .02em; }
+    .brand-mark {
+      display: grid; place-items: center; width: 40px; height: 40px;
+      border: 1px solid rgba(72,198,167,.55); border-radius: 12px;
+      color: var(--teal); font-size: 22px;
+    }
+    nav { display: flex; gap: 22px; align-items: center; }
+    nav a { color: #dce6f0; text-decoration: none; font-size: .94rem; }
+    nav a:hover { color: var(--teal); }
+    .hero { padding: 76px 0 82px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+    .eyebrow { color: var(--teal); font-weight: 800; text-transform: uppercase; letter-spacing: .13em; font-size: .78rem; }
+    h1 { font-size: clamp(2.7rem, 6vw, 4.7rem); line-height: 1.04; letter-spacing: -.045em; margin: 14px 0 18px; }
+    h1 span { color: var(--teal); }
+    .hero p { color: #d5dfeb; font-size: 1.13rem; max-width: 590px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+      padding: 12px 19px; border-radius: 999px; font-weight: 750;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      font: inherit; transition: transform .15s ease, background .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--teal); color: #09251f; }
+    .btn-outline { color: white; border-color: #64748b; }
+    .hero-art {
+      min-height: 300px; border: 1px solid rgba(72,198,167,.28);
+      border-radius: 28px; background:
+        radial-gradient(circle at 50% 40%, rgba(72,198,167,.20), transparent 42%),
+        linear-gradient(145deg, #1a304d, #0c1728);
+      display: grid; place-items: center; position: relative; overflow: hidden;
+    }
+    .phone {
+      width: 164px; height: 245px; border: 7px solid #dce7ed;
+      border-radius: 27px; background: #f7fbfc; padding: 17px 12px;
+      color: var(--ink); box-shadow: 0 20px 50px rgba(0,0,0,.35);
+      transform: rotate(-6deg); position: relative;
+    }
+    .phone:before { content: ""; position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: 48px; height: 5px; border-radius: 9px; background: #9eabb7; }
+    .phone-top { font-size: .65rem; color: #738195; text-align: center; margin: 5px 0 14px; }
+    .msg { background: #e8f3ef; border-radius: 12px 12px 12px 3px; padding: 10px; font-size: .72rem; line-height: 1.4; }
+    .msg strong { display: block; margin-bottom: 5px; }
+    .phone-alert { margin-top: 11px; border: 1px solid #efc36e; border-radius: 9px; padding: 7px; font-size: .62rem; color: #76510a; }
+    .shield {
+      position: absolute; right: 13%; bottom: 16%; width: 76px; height: 76px;
+      display: grid; place-items: center; border-radius: 24px; transform: rotate(8deg);
+      background: var(--teal); color: var(--navy); font-size: 38px;
+      box-shadow: 0 12px 28px rgba(0,0,0,.25);
+    }
+    section { padding: 68px 0; }
+    .section-head { max-width: 680px; margin-bottom: 30px; }
+    .section-head h2 { font-size: clamp(1.9rem, 4vw, 2.65rem); line-height: 1.15; letter-spacing: -.03em; margin: 8px 0 12px; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .pill { display: inline-block; border-radius: 999px; padding: 5px 11px; background: #e5f6f1; color: #126b50; font-size: .78rem; font-weight: 800; }
+    .episode-card {
+      display: grid; grid-template-columns: .85fr 1.15fr; gap: 30px;
+      background: white; border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow);
+    }
+    .episode-visual {
+      min-height: 285px; background:
+        radial-gradient(circle at 50% 50%, rgba(72,198,167,.25), transparent 38%),
+        linear-gradient(145deg, #1b3554, #101d32);
+      display: grid; place-items: center; color: white; padding: 30px;
+    }
+    .image-symbol {
+      width: 150px; height: 150px; border: 2px solid var(--teal);
+      border-radius: 32px; display: grid; place-items: center; font-size: 65px;
+      position: relative;
+    }
+    .image-symbol:after { content: "!"; position: absolute; right: -13px; top: -13px; width: 42px; height: 42px; border-radius: 50%; background: #ffca68; color: #4a3100; display: grid; place-items: center; font-weight: 900; font-size: 25px; }
+    .episode-copy { padding: 34px 34px 34px 0; align-self: center; }
+    .episode-copy h3 { font-size: 1.75rem; margin: 10px 0; line-height: 1.2; }
+    .episode-copy p { color: var(--muted); }
+    .topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 24px; }
+    .topic { background: #f0f4f7; border-radius: 999px; padding: 6px 10px; color: #405064; font-size: .82rem; }
+    .btn-dark { background: var(--navy); color: white; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .tile { padding: 23px; background: white; border: 1px solid var(--line); border-radius: var(--radius); }
+    .tile-icon { font-size: 27px; }
+    .tile h3 { margin: 9px 0 5px; font-size: 1.12rem; }
+    .tile p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .lesson { background: #eaf0f4; }
+    .lesson-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+    .lesson-panel { background: white; padding: 26px; border-radius: var(--radius); border: 1px solid var(--line); }
+    .lesson-panel h3 { margin-top: 0; }
+    .check-list { padding-left: 20px; margin-bottom: 0; }
+    .check-list li { margin: 9px 0; }
+    .note { background: var(--warning); color: var(--warning-ink); padding: 15px 17px; border-radius: 12px; margin-top: 17px; font-size: .92rem; }
+    .quiz { border: 1px solid var(--line); border-radius: var(--radius); padding: 25px; background: white; }
+    .quiz-option { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; margin: 10px 0; cursor: pointer; }
+    .quiz-option:hover { border-color: #63bda5; background: #f4fbf8; }
+    .quiz-option input { margin-right: 9px; }
+    #feedback { margin-top: 14px; padding: 13px; border-radius: 12px; display: none; }
+    #feedback.good { display: block; background: var(--success); color: var(--success-ink); }
+    #feedback.bad { display: block; background: var(--warning); color: var(--warning-ink); }
+    .privacy { background: var(--navy); color: white; }
+    .privacy p { color: #d5dfeb; max-width: 700px; }
+    .privacy-points { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .privacy-points span { border: 1px solid #52647b; padding: 8px 12px; border-radius: 999px; font-size: .88rem; }
+    footer { background: #0b1524; color: #c5d0dd; padding: 25px 0; font-size: .88rem; }
+    footer .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    .small { color: var(--muted); font-size: .85rem; }
+    @media (max-width: 760px) {
+      nav { gap: 12px; } nav a { font-size: .82rem; }
+      .hero { grid-template-columns: 1fr; padding: 55px 0; gap: 30px; }
+      .hero-art { min-height: 250px; }
+      .episode-card { grid-template-columns: 1fr; }
+      .episode-visual { min-height: 220px; }
+      .episode-copy { padding: 0 24px 26px; }
+      .grid { grid-template-columns: 1fr; }
+      .lesson-layout { grid-template-columns: 1fr; }
+      section { padding: 52px 0; }
+    }
+    @media (max-width: 430px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      nav { width: 100%; justify-content: space-between; }
+      .wrap { width: min(100% - 28px, 1080px); }
+    }
+  </style>
+</head>
+<body>
+  <header id="home">
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="#home" aria-label="Think Before You Tap home" style="text-decoration:none">
+          <span class="brand-mark" aria-hidden="true">✓</span>
+          <span>THINK BEFORE YOU TAP</span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#episodes">Lessons</a>
+          <a href="#safety">Safety tips</a>
+          <a href="#about">About</a>
+        </nav>
+      </div>
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Independent public initiative</div>
+          <h1>Pause.<br><span>Verify.</span><br>Protect.</h1>
+          <p>Simple, practical digital-safety lessons for everyday smartphone users. Learn to recognise suspicious messages, links, files and payment tricks before they catch you off guard.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#episodes">Explore the lessons <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" href="#about">Why this initiative?</a>
+          </div>
+        </div>
+        <div class="hero-art" role="img" aria-label="Illustration of a smartphone showing a suspicious message and a safety shield">
+          <div class="phone">
+            <div class="phone-top">MESSAGE PREVIEW</div>
+            <div class="msg"><strong>Unknown sender</strong>Your account needs urgent attention. Tap this link now!</div>
+            <div class="phone-alert">⚠ Unexpected urgency is a warning sign.</div>
+          </div>
+          <div class="shield" aria-hidden="true">✓</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="episodes">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow" style="color:#16866d">Learn at your own pace</div>
+          <h2>Small lessons. Safer digital habits.</h2>
+          <p>Each campaign poster leads to a focused lesson. No registration, no downloads and no pressure — just useful information you can put into practice.</p>
+        </div>
+        <article class="episode-card">
+          <div class="episode-visual" aria-hidden="true"><div class="image-symbol">▧</div></div>
+          <div class="episode-copy">
+            <span class="pill">EPISODE 01 · AVAILABLE</span>
+            <h3>The Image Trap</h3>
+            <p>Can an ordinary-looking image or attachment put you at risk? Understand disguised files, QR-code tricks and why keeping apps updated matters.</p>
+            <div class="topics">
+              <span class="topic">Suspicious attachments</span>
+              <span class="topic">QR-code safety</span>
+              <span class="topic">Software updates</span>
+            </div>
+            <a class="btn btn-dark" href="#episode-01">Read Episode 01 <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <div class="grid" style="margin-top:18px">
+          <article class="tile"><div class="tile-icon" aria-hidden="true">🔐</div><h3>Episode 02 · The OTP Trap</h3><p>Coming next: understand verification codes, impersonation and pressure tactics.</p></article>
+          <article class="tile"><div class="tile-icon" aria-hidden="true">💳</div><h3>Episode 03 · The UPI Trap</h3><p>Coming next: recognise collect requests, fake payment screenshots and payment confusion.</p></article>
+          <article class="tile"><div class="tile-icon" aria-hidden="true">🛡️</div><h3>Safety Centre</h3><p>Coming next: practical checklists for safer everyday use of your phone.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="episode-01">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="pill">EPISODE 01</span>
+          <h2>The Image Trap</h2>
+          <p>Images are part of everyday digital life. The goal isn't to fear every image — it's to recognise when a file, link or request deserves a closer look.</p>
+        </div>
+        <div class="lesson-layout">
+          <div class="lesson-panel">
+            <h3>Three things to watch for</h3>
+            <ol class="check-list">
+              <li><strong>Disguised attachments:</strong> A file presented as a photo may actually be an application or another file type. An Android APK is an application package, not an ordinary picture.</li>
+              <li><strong>QR-code tricks:</strong> A QR code can lead to a fake website, a payment request or another untrusted destination. Scanning it does not make it safe.</li>
+              <li><strong>Outdated software:</strong> In rare cases, a specially crafted image can exploit a vulnerability in software that processes it. Updates help fix known security flaws.</li>
+            </ol>
+            <div class="note"><strong>Important:</strong> A normal JPEG is not automatically malware. Risk depends on the file, the app handling it and whether that software has a vulnerability.</div>
+          </div>
+          <div class="lesson-panel">
+            <h3>Before opening an unexpected image</h3>
+            <ol class="check-list">
+              <li>Check who sent it and whether you were expecting it.</li>
+              <li>Be cautious if the file type does not match what the sender claims.</li>
+              <li>Don't follow payment or login instructions just because they appear beside an image or QR code.</li>
+              <li>Keep your phone, browser and apps updated.</li>
+              <li>If a message creates panic or demands immediate action, pause and verify through an independent official channel.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div style="margin-top:24px" class="quiz">
+          <div class="eyebrow" style="color:#16866d">Optional knowledge check</div>
+          <h3>Can you spot the warning sign?</h3>
+          <p>You receive a message from an unknown number: “Your electricity bill is attached. Open this photo immediately.” The attachment ends in <strong>.apk</strong>. What is the safest response?</p>
+          <form id="quiz-form">
+            <label class="quiz-option"><input type="radio" name="answer" value="a"> Open it because the message says it is a photo.</label>
+            <label class="quiz-option"><input type="radio" name="answer" value="b"> Do not install it. An APK is an Android application package, not a normal image.</label>
+            <label class="quiz-option"><input type="radio" name="answer" value="c"> Forward it to several contacts to ask whether it is safe.</label>
+            <button class="btn btn-dark" type="submit">Check my answer</button>
+          </form>
+          <div id="feedback" role="status" aria-live="polite"></div>
+          <p class="small">This knowledge check runs in your browser. It does not ask for or send personal information.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="safety">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow" style="color:#16866d">If something feels wrong</div>
+          <h2>Pause. Don't panic. Take sensible steps.</h2>
+          <p>If you opened a suspicious link or file, stop interacting with it. If you installed an unfamiliar app, review and remove it if appropriate, and seek help from a trusted technical support source. If you entered a password, change it from a trusted device.</p>
+        </div>
+        <div class="grid">
+          <article class="tile"><div class="tile-icon">📵</div><h3>Stop interacting</h3><p>Don't tap further links, approve prompts or install additional files.</p></article>
+          <article class="tile"><div class="tile-icon">🔑</div><h3>Secure accounts</h3><p>If credentials may be compromised, change them using the official app or website from a trusted device.</p></article>
+          <article class="tile"><div class="tile-icon">☎️</div><h3>Report financial fraud</h3><p>In India, promptly report cyber financial fraud by calling <strong>1930</strong> and using the official <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">National Cyber Crime Reporting Portal</a>.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy" id="about">
+      <div class="wrap">
+        <div class="eyebrow">Our promise</div>
+        <h2 style="font-size:clamp(2rem,4vw,2.7rem);margin:8px 0 12px">Digital confidence, not digital fear.</h2>
+        <p>Think Before You Tap is an independent public-awareness initiative. Its purpose is to make everyday digital-safety knowledge easier to understand and share.</p>
+        <div class="privacy-points">
+          <span>✓ No registration</span><span>✓ No OTPs or PINs</span><span>✓ No password collection</span><span>✓ No deceptive login pages</span>
+        </div>
+        <p class="small" style="color:#b8c7d8;margin-top:24px">Educational information only. This site is not a bank, government service or emergency-response organisation. Always verify important instructions through official channels.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span><strong>THINK BEFORE YOU TAP</strong> · Pause. Verify. Protect.</span>
+      <span>Independent public initiative · Free digital-safety education</span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("quiz-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const selected = document.querySelector('input[name="answer"]:checked');
+      const feedback = document.getElementById("feedback");
+      if (!selected) {
+        feedback.className = "bad";
+        feedback.textContent = "Choose an answer first.";
+        return;
+      }
+      if (selected.value === "b") {
+        feedback.className = "good";
+        feedback.textContent = "Correct. An APK is an Android application package, not an ordinary photo. Do not install unexpected applications.";
+      } else {
+        feedback.className = "bad";
+        feedback.textContent = "Not quite. The safest answer is B. An APK is an Android application package, not an ordinary photo. Do not install unexpected applications.";
+      }
+    });
+  </script>
+</body>
+</html>
